@@ -14,7 +14,7 @@ git clone https://github.com/Azarattum/TheFramework
 cd TheFramework
 ```
 
-After cloning you need to choose an environment you project is going to be in by switching to an appropriate branch
+After cloning you need to choose the environment your project is going to be in by switching to an appropriate branch
 ```sh
 git checkout browser
 ```
