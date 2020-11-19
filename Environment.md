@@ -53,15 +53,15 @@ This is a complete list of technologies that are configured to be used in TheFra
 # VSCode Integration
 
 ## Tasks
-VSCode tasks are configured to build you project (with Ctrl+Shift+B) and debug you code (with F5) attaching to Chrome or run your Node app in debug mode.
+VSCode tasks are configured to build your project (with Ctrl+Shift+B) and debug your code (with F5) attaching to Chrome or run your Node app in debug mode.
 
 ## Extensions
 List of VSCode extensions you need to use the full power of all the technologies used in TheFramework.
 - [**npm**](https://marketplace.visualstudio.com/items?itemName=eg2.vscode-npm-script) - NPM support. Mainly used to run scripts with *Ctrl+R*, *Shift+R*.
 - [**Prettier - Code formatter**](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - Automatic code formatting.
 - [**ESLint**](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) - Use all the ESLint features in your editor.
-- [**pug (jade) formatter**](https://marketplace.visualstudio.com/items?itemName=ducfilan.pug-formatter) - Format you pug templates.
-- [**Debugger for Chrome**](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome) - Attach to browser to debug you code.
+- [**pug (jade) formatter**](https://marketplace.visualstudio.com/items?itemName=ducfilan.pug-formatter) - Format your pug templates.
+- [**Debugger for Chrome**](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome) - Attach to browser to debug your code.
 - [**Jest**](https://marketplace.visualstudio.com/items?itemName=Orta.vscode-jest) - Jest's testing integration extension.
 - [**Coverage Gutters**](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) - See your test coverage right in the editing window.
 
