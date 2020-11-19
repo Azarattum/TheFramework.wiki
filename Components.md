@@ -10,7 +10,7 @@ There are 4 abstract types of component in TheFramework:
 
 You write your own components as derivatives of these abstract component types. You will extremely unlikely need to write your own abstract type, but nothing stops you from doing so.
 
-Unlike in the most frameworks a UI element is not necessarily one component. There is a clear differentiation between logic components (Controllers) and template components (Views). You can build a several layouts that run on one logic or lots of different implementations working on one layout. Of course you can go with the traditional way (1 controller = 1 template) too. 
+Unlike in the most frameworks a UI element is not necessarily one component. There is a clear differentiation between logic components (Controllers) and template components (Views). You can build several layouts that run on one logic or lots of different implementations working on one layout. Of course you can go with the traditional way (1 controller = 1 template) too. 
 
 # Types
 
