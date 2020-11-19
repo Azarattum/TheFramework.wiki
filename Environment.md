@@ -48,7 +48,7 @@ This is a complete list of technologies that are configured to be used in TheFra
 - [**SASS**](https://sass-lang.com/) - A powerful CSS extension. It really helps to organize your styles with nesting feature and has lots of other cool things. Check it out!
 - [**Jest**](https://jestjs.io/) - A testing library that is used in TF. You can write your tests fairly simple and it gets job done. Learn it if you are planning on testing your future application.
 - [**ESLint**](https://eslint.org/) - A tool that helps you write cleaner code. Comes preconfigured and with some custom TF-specific rules.
-- [**Prettier**](https://prettier.io/) - Forget about manual code beautification forever! This tools does it all for you following the awesome configs provided by TF. 
+- [**Prettier**](https://prettier.io/) - Forget about manual code beautification forever! This tool does it all for you following the awesome configs provided by TF. 
 
 # VSCode Integration
 
