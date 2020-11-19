@@ -28,7 +28,7 @@ Basic directory tree of an empty project looks like this:
 Let's go through this one by one.
 - **.github** - GitHub specific directory, it contains predefined "Build & Test" workflow setup with [**GitHub Actions**](https://docs.github.com/en/free-pro-team@latest/actions/quickstart).
 - **.vscode** - This directory contains configuration for **VSCode code editor setup**. Which includes build, debug and test tasks for every environment.
-- **env** - Most of the **environment configurations** lie here. It has testing configurations, webpack setup and framework specific linters and loaders.
+- **env** - Most of the **environment *configurations** lie here. It has testing configurations, webpack setup and framework specific linters and loaders.
 - **dist** - This directory you will not have on the first installation, but it will come up on you first project build. As you might have guessed the files inside are you build artifacts that you might want to **distribute or deploy**.
 - **src** - The heart of the project. All of your **source code** lies here as well as the entry point to the application.
   - **components** - Here are the **components of you project** which are basic building block of the entire system.
@@ -37,3 +37,15 @@ Let's go through this one by one.
     - **app** - This is a place for **your application** to be. You'll likely to spend most of your time in this directory.
       - **controllers/models/services/views** are directories for **types of components** of you application. You can read more about each type in the documentation.
       - **app.ts** - The file of you **application**. You register components here, define their global configurations and handle communication between them.
+
+# Technologies
+
+This is a complete list of technologies that are configured to be used in TheFramework:
+- [**NPM**](https://www.npmjs.com/) - Package manager for JS. As well as a great script runner. You should already know how to use this thing, if not go and learn it right now you like really need it!
+- [**TypeScript**](https://www.typescriptlang.org/) - JavaScript language preprocessor that brings static typing, great intellisense and compile time error catching. You need to know at least basics of it to be able to write TF applications. *(Learn TypeScript if you haven't yet, it worth you time!)*
+- [**Webpack**](https://webpack.js.org/) - An ultimate application blunder. Complies you source code down to a single *(almost)* file, does loaders optimizations and lots of other cool stuff. You don't really have to know how it works as it's already comes preconfigured with the framework, but understanding it would be handy if you are planning to work with some loaders or weird file types.
+- [**Pug**](https://pugjs.org/) - HTML preprocessor that lets you write cleaner layouts. Also some integrations are implemented to sync pug layouts with TF's data binding. It's extremely intuitive to use, you'll learn it like in a minute.
+- [**SASS**](https://sass-lang.com/) - A powerful CSS extension. It really helps to organize your styles with nesting feature and has lots of other cool things. Check it out!
+- [**Jest**](https://jestjs.io/) - A testing library that is used in TF. You can write your tests fairly simple and it gets job done. Learn it if you are planning on testing your future application.
+- [**ESLint**](https://eslint.org/) - A tool that helps you write cleaner code. Comes preconfigured and with some custom TF-specific rules.
+- [**Prettier**](https://prettier.io/) - Forget about manual code beautification forever! This tools does it all for you following the awesome configs provided by TF. 
