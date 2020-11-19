@@ -67,7 +67,7 @@ List of VSCode extensions you need to use the full power of all the technologies
 
 # NPM Scripts
 
-These scripts are used to do all kinds of things with your application. There is a brief summary of them is in the *README.md* file. You can use the scripts with VSCode by pressing *Ctrl+R*, *Shift+R* or *Ctrl+Shift+P* then typing *npm: Run Script* or by typing in terminal:
+These scripts are used to do all kinds of things with your application. There is a brief summary of them in the *README.md* file. You can use the scripts with VSCode by pressing *Ctrl+R*, *Shift+R* or *Ctrl+Shift+P* then typing *npm: Run Script* or by typing in terminal:
 ```sh
 npm run <script>
 ```
