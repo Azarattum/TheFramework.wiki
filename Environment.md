@@ -77,7 +77,7 @@ npm run <script>
 - **build** - Builds your application with webpack including all the debug info like source maps.
 - **watch** - Watches all file changes and rebuilds them if necessary.
 - **test** - Runs all your tests with Jest.
-- **coverage** - Generates a coverage report by testing code.
+- **coverage** - Generates a coverage report by testing your code.
 
 Note that start and test scripts could be also used with shortcuts:
 ```sh
