@@ -2,7 +2,7 @@
 
 Components are basic building blocks of your application.
 
-There 4 abstract types of component in TheFramework:
+There are 4 abstract types of component in TheFramework:
 - Model
 - Controller
 - Service
