@@ -64,3 +64,24 @@ List of VSCode extensions you need to use the full power of all the technologies
 - [**Debugger for Chrome**](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome) - Attach to browser to debug you code.
 - [**Jest**](https://marketplace.visualstudio.com/items?itemName=Orta.vscode-jest) - Jest's testing integration extension.
 - [**Coverage Gutters**](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) - See your test coverage right in the editing window.
+
+# NPM Scripts
+
+These scripts are used to do all kinds of things with your application. There is a brief summary of them is in the *README.md* file. You can use the scripts with VSCode by pressing *Ctrl+R*, *Shift+R* or *Ctrl+Shift+P* then typing *npm: Run Script* or by typing in terminal:
+```sh
+npm run <script>
+```
+
+- **start** - Starts your application, which is either a webpack development server or your node app, depending on the environment.
+- **release** - Builds a production version of your project into *./dist* folder with all minifications and optimizations in place.
+- **build** - Builds your application with webpack including all the debug info like source maps.
+- **watch** - Watches all file changes and rebuilds them if necessary.
+- **test** - Runs all your tests with Jest.
+- **coverage** - Generates a coverage report by testing code.
+
+Note that start and test scripts could be also used with shortcuts:
+```sh
+npm start #Start script
+npm t #Test script
+npm test #Test script
+```
