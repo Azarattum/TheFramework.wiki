@@ -20,7 +20,7 @@ Unlike in the most frameworks a UI element is not necessarily one component. The
 
 **Service** is a special kind of component. It's main purpose is doing **heavy computation stuff**. Services behave similar to controllers, except for UI access. They cannot have it by design because every service runs in a **separate thread** (in Worker). Thanks to [comlink](https://github.com/GoogleChromeLabs/comlink) and some custom wrapper loaders, interaction with services in TheFramework made **seamless** and should not be much different from dealing with something like Controllers. However the fact of a different thread should always be in mind while working with services.
 
-**View** is an exclusive to browser type of component. It defines the layout and style of a page. Views typically do not contain any JavaScript expect for initialization step. Views are used to organize and manage your layout. Every view defines a custom element that can be used across your document. They have access to data passed into them, so they can render accordingly. Finally, views have all the benefits of preprocessing from Pug and SASS.
+**View** is an exclusive to browser type of component. It defines the layout and style of a page. Views typically do not contain any JavaScript except for the initialization step. Views are used to organize and manage your layout. Every view defines a custom element that can be used across your document. They have access to data passed into them, so they can render accordingly. Finally, views have all the benefits of preprocessing from Pug and SASS.
 
 # Under The Hood
 
