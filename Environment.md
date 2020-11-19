@@ -33,10 +33,10 @@ Let's go through it one by one.
 - **src** - The heart of the project. All of your **source code** lies here as well as the entry point to the application.
   - **components** - Here are the **components of you project** which are basic building block of the entire system.
     - **common** - All **TheFramework internal logic** lies here. Feel free to modify it if you need that for some reason.
-    - **tests** - Here are framework's **unit tests** which could be deleted from your project if you do not need them. As well as you application test that you might write later are also meant to be in this directory. Its structure sort of replicates the components folder but also contains tests for the environment. 
+    - **tests** - Here are framework's **unit tests** which could be deleted from your project if you do not need them. Besides, your application tests that you might write later are also meant to be in this directory. Its structure sort of replicates the components folder but also contains tests for the environment. 
     - **app** - This is a place for **your application** to be. You'll likely to spend most of your time in this directory.
-      - **controllers/models/services/views** are directories for **types of components** of you application. You can read more about each type in the documentation.
-      - **app.ts** - The file of you **application**. You register components here, define their global configurations and handle communication between them.
+      - **controllers/models/services/views** are directories for **types of components** of your application. You can read more about each type in the documentation.
+      - **app.ts** - The file of you **application**. You register components here, define their global configurations and handle communications between them.
 
 # Technologies
 
