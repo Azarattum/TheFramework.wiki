@@ -29,7 +29,7 @@ Let's go through it one by one.
 - **.github** - GitHub specific directory, it contains predefined "Build & Test" workflow setup with [**GitHub Actions**](https://docs.github.com/en/free-pro-team@latest/actions/quickstart).
 - **.vscode** - This directory contains configuration for **VSCode code editor setup**. Which includes build, debug and test tasks for every environment.
 - **env** - Most of the **environment configurations** lie here. It has testing configurations, webpack setup and framework specific linters and loaders.
-- **dist** - This directory you will not have on the first installation, but it will come up on you first project build. As you might have guessed the files inside are you build artifacts that you might want to **distribute or deploy**.
+- **dist** - This directory you will not have on the first installation, but it will come up on you first project build. As you might have guessed the files inside are your build artifacts that you might want to **distribute or deploy**.
 - **src** - The heart of the project. All of your **source code** lies here as well as the entry point to the application.
   - **components** - Here are the **components of you project** which are basic building block of the entire system.
     - **common** - All **TheFramework internal logic** lies here. Feel free to modify it if you need that for some reason.
