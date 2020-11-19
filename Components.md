@@ -28,6 +28,6 @@ Components themselves have a fairly simple interface defined in _src\components\
 
 After creation, handlers that were defined in your app are applied to the instances. At this step usually all the event listeners are registered.
 
-Finally, the components are initialized. It consists of some predefined type-specific logic and the one that you wrote in component's initialize function. To that function all the configurations for this component type are passed as arguments.
+Finally, the components are initialized. This process consists of some predefined type-specific logic and the one that you wrote in component's initialize function. To that function all the configurations for this component type are passed as arguments.
 
 ![Components Initialization Sequence](https://svgshare.com/i/RcN.svg)
