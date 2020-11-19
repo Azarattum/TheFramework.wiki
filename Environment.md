@@ -25,7 +25,7 @@ Basic directory tree of an empty project looks like this:
             └───env
 ```
 
-Let's go through this one by one.
+Let's go through it one by one.
 - **.github** - GitHub specific directory, it contains predefined "Build & Test" workflow setup with [**GitHub Actions**](https://docs.github.com/en/free-pro-team@latest/actions/quickstart).
 - **.vscode** - This directory contains configuration for **VSCode code editor setup**. Which includes build, debug and test tasks for every environment.
 - **env** - Most of the **environment configurations** lie here. It has testing configurations, webpack setup and framework specific linters and loaders.
