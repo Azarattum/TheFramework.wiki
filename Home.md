@@ -28,7 +28,7 @@ As TheFramework has some development dependencies you need to install them with 
 npm install
 ```
 
-Now optionally you can delete git data as you will probably have you own repository setup
+Now optionally you can delete git data as you will probably have your own repository setup
 ```sh
 rm -rf .git
 ```
