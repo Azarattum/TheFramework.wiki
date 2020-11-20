@@ -41,6 +41,7 @@ typically use them for `///TODO:` or `///FIX:`.
 
 A typical use case is to model some kind of structure. Anything from a user to a neural network.
 
+### User Model (Example)
 A simple example of modeling a user:
 ```TypeScript
 import Utils from "../../common/utils.class";
@@ -119,3 +120,77 @@ export default class Renderer extends Controller<never>() {
 }
 ```
 More on controllers later.
+
+### Language Model (Example)
+
+Another common use case is modeling a configurable language for your application. In this example, model is used as some kind of global state, that is created once and can be passed between components later (or even upon initialization).
+```TypeScript
+/**
+ * A language model
+ */
+export default class Language {
+	private langs: Record<string, Record<string, string>>;
+
+	public constructor(lang = "en") {
+		this.langs = {
+			en: {
+				hello: "Hello!",
+				bye: "Goodbye..."
+			},
+			ru: {
+				hello: "Привет!",
+				bye: "Пока..."
+			}
+		};
+
+		this.changeLanguage(lang);
+	}
+
+	public changeLanguage(lang: string): void {
+		//Reassigns language properties right on this object
+		Object.assign(this, this.langs[lang]);
+	}
+}
+```
+
+Model from the code above assigns language strings to its instance, that makes it extremely elegant to use:
+```TypeScript
+const lang = new Language();
+lang.hello //Hello!
+lang.changeLanguage("ru");
+lang.hello //Привет!
+```
+
+Now let's hook this up to a controller with data-binding (more on that in [controller](https://github.com/Azarattum/TheFramework/wiki/Controller) docs)
+```TypeScript
+import Controller, { bind, Relation } from "../../common/controller.abstract";
+import Language from "../models/language.class";
+
+export default class Linguist extends Controller<never>(Relation.Binding) {
+	@bind
+	private lang: Language = new Language();
+}
+```
+
+That already gives us access to our language strings in layout:
+```pug
+div(controller="linguist")
+    - lang = {} //Default value, used on render time before the controller kicks in
+    p=lang.hello
+    p=lang.bye
+```
+
+Moreover, let's say we want to change our language after 5 seconds since the page load:
+```TypeScript
+export default class Linguist extends Controller<never>(Relation.Binding) {
+	...
+	public initialize(): void {
+		setTimeout(() => {
+			this.lang.changeLanguage("ru");
+		}, 5000);
+	}
+	...
+}
+```
+
+The layout will be automatically updated thanks to data-binding!
