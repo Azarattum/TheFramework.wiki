@@ -1,4 +1,4 @@
-**Model** component is used to create and style layouts.
+**View** component is used to create and style layouts.
 
 Views are stored in:
 ```sh
