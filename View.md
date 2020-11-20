@@ -125,7 +125,7 @@ It happens because view loader creates these placeholders at the compile time. S
 each item, key in array
     p=`${item}: ${key}`
 ```
-A simple [pug each loop](https://pugjs.org/language/iteration.html) for above would compile down to a template. Later it will be used by a binding controller to create multiple elements. The default array state is also saved as a loop attribute to be rendered by a controller as soon as possible. 
+A simple [pug each loop](https://pugjs.org/language/iteration.html) from above would compile down to a template. Later it will be used by a binding controller to create multiple elements. The default array state is also saved as a loop attribute to be rendered by a controller as soon as possible. 
 
 Note that data-dependent loop would not render without any binding-enabled controller. In that case use constant loops instead (more is on [controller's page](https://github.com/Azarattum/TheFramework/wiki/Controller)).
 
