@@ -33,7 +33,7 @@ export default class Example {
 ```
 As you see, it is just a boilerplate code for a simple JavaScript class without any complex logic or dependencies.
 
-#### A side not about TheFramework's comment style:
+#### A side note about TheFramework's comment style:
 Comments starting from `///` are used as placeholders. As a rule you should not have any `///` comments in you production code because you 
 typically use them for `///TODO:` or `///FIX:`.
 
