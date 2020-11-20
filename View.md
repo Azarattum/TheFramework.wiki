@@ -118,3 +118,21 @@ Actually, the real compiled code for the previous example would look like this:
 ```
 
 It happens because view loader creates these placeholders at the compile time. So any data-binding enabled controller can understand which parts of the DOM have to be changed and how. This is much faster that diffing the entire tree on every update. Moreover, binding looks for the elements only once they added then caches them. So finding the parts that have to be changed boils down to a simple look up problem.
+
+```pug
+- array = [1, 2] //Define the deafult value
+
+each item, key in array
+    p=`${item}: ${key}`
+```
+A simple [pug each loop](https://pugjs.org/language/iteration.html) for above would compile down to a template. Later it will be used by a binding controller to create multiple elements. The default array state is also saved as a loop attribute to be rendered by a controller as soon as possible. 
+
+Note that data-dependent loop would not render without any binding-enabled controller. In that case use constant loops instead (more is on [controller's page](https://github.com/Azarattum/TheFramework/wiki/Controller)).
+
+```html
+<template each bind="array" key="key" value="item" bind-array="[1,2]">
+    <p>
+        <data-text bind-key bind-item bind="`${item}: ${key}`">: </data-text>
+    </p>
+</template>
+```
