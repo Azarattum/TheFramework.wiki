@@ -1,4 +1,4 @@
-**View** component is used to create and style layouts.
+**View** component is used to create and style layouts. This component in exclusive for the [browser](https://github.com/Azarattum/TheFramework/tree/browser) branch.
 
 Views are stored in:
 ```sh
