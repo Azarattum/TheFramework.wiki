@@ -119,7 +119,7 @@ export default class Renderer extends Controller<never>() {
 	}
 }
 ```
-More on controllers later.
+Read more about [controllers](https://github.com/Azarattum/TheFramework/wiki/Controller).
 
 ### Language Model (Example)
 
@@ -132,6 +132,7 @@ export default class Language {
 	private langs: Record<string, Record<string, string>>;
 
 	public constructor(lang = "en") {
+		//This could be fetched from somewhere
 		this.langs = {
 			en: {
 				hello: "Hello!",
