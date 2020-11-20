@@ -70,3 +70,51 @@ As a result we will have something like this (without all data-binding stuff):
 </view-article>
 ```
 The real content could be fetched later by a controller.
+
+### Nested Views
+
+Views can be easily nested inside each other. Views that will have been rendered later, will use a refresh callback on the application. It means that all relations for components (including controllers) will be updated accounting for a newly rendered content.
+
+Do not put a view inside itself! The app will try to create infinitely many views and that is not something you want...
+
+**index.pug**:
+```pug
+view-article(data-text="Something")
+```
+
+**article.pug**:
+```pug
+h2 The Article:
+view-content(data-content=text)
+```
+
+**content.pug**:
+```pug
+div Text: #{content}
+```
+
+The approximate result would be:
+```html
+<view-article data-text="Something">
+    <h2>The Article:</h2>
+    <view-content data-content="Something">
+        <div>Text: Something</div>
+    </view-content>
+</view-article>
+```
+
+### View Databinding Loader
+
+Actually, the real compiled code for the previous example would look like this:
+```html
+<view-article data-text="Something">
+    <h2>The Article:</h2>
+    <view-content bind-text="Something" data-content="Something" bind="{&quot;data-content&quot;:&quot;text&quot;}">
+        <div>Text: 
+            <data-text bind-content="Something" bind="content">Something</data-text>
+        </div>
+    </view-content>
+</view-article>
+```
+
+It happens because view loader creates these placeholders at the compile time. So any data-binding enabled controller can understand which parts of the DOM have to be changed and how. This is much faster that diffing the entire tree each time anything changes. Moreover, binding looks for elements only once they added then caches them. So finding parts that have to be changed boils down to a simple look up problem.
