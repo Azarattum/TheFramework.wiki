@@ -3,10 +3,10 @@
 Components are basic building blocks of your application.
 
 There are 4 abstract types of component in TheFramework:
-- Model
-- Controller
-- Service
-- View (absent in node branch)
+- [Model](https://github.com/Azarattum/TheFramework/wiki/Model)
+- [Controller](https://github.com/Azarattum/TheFramework/wiki/Controller)
+- [Service](https://github.com/Azarattum/TheFramework/wiki/Service)
+- [View](https://github.com/Azarattum/TheFramework/wiki/View) (absent in node branch)
 
 You write your own components as derivatives of these abstract component types. You will extremely unlikely need to write your own abstract type, but nothing stops you from doing so.
 
