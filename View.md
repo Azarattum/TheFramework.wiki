@@ -40,3 +40,33 @@ import "./example.scss";
 export default class Example extends View(Template) {}
 ```
 This file helps us define the view's name and where to look for *.pug* and *.scss* files. Besides, it creates a wrapper around the layout, for it to be used as a component.
+
+## Features
+
+### Data attributes
+Attributes defined as `data-<something>` are passed to the initial view render as [pug locales](https://pugjs.org/api/reference.html#pugrendersource-options-callback). So they can be [interpolated as variables](https://pugjs.org/language/interpolation.html) and even used with data-binding in a controller.
+
+**index.pug**:
+```pug
+view-article(data-title="Hello" data-content="Loading...")
+view-article(data-title="World" data-content="Loading...")
+```
+
+**article.pug**:
+```pug
+h2=title
+p=content
+```
+
+As a result we will have something like this (without all data-binding stuff):
+```html
+<view-article data-title="Hello" data-content="Loading...">
+    <h2>Hello</h2>
+    <p>Loading...</p>
+</view-article>
+<view-article data-title="World" data-content="Loading...">
+    <h2>World</h2>
+    <p>Loading...</p>
+</view-article>
+```
+The real content could be fetched later by a controller.
