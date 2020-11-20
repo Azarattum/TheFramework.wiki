@@ -117,4 +117,4 @@ Actually, the real compiled code for the previous example would look like this:
 </view-article>
 ```
 
-It happens because view loader creates these placeholders at the compile time. So any data-binding enabled controller can understand which parts of the DOM have to be changed and how. This is much faster that diffing the entire tree each time anything changes. Moreover, binding looks for elements only once they added then caches them. So finding parts that have to be changed boils down to a simple look up problem.
+It happens because view loader creates these placeholders at the compile time. So any data-binding enabled controller can understand which parts of the DOM have to be changed and how. This is much faster that diffing the entire tree on every update. Moreover, binding looks for elements only once they added then caches them. So finding parts that have to be changed boils down to a simple look up problem.
