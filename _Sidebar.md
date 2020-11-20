@@ -1,3 +1,3 @@
-- [Home](https://github.com/Azarattum/TheFramework/wiki)
-- [Environment](https://github.com/Azarattum/TheFramework/wiki/Environment)
-- [Components](https://github.com/Azarattum/TheFramework/wiki/Components)
+- ### [Home](https://github.com/Azarattum/TheFramework/wiki)
+- ### [Environment](https://github.com/Azarattum/TheFramework/wiki/Environment)
+- ### [Components](https://github.com/Azarattum/TheFramework/wiki/Components)
