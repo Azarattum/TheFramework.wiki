@@ -181,3 +181,28 @@ public async myFunction(): Promise<any> {
 //To use anywhere
 globalThis.<component>.<name>();
 ```
+
+Note that the component's **name is always lowercased**! If there are multiple components (of one type) exposing the same function, then the functions will be applied together and return an array of results of each function, unless a [relation](https://github.com/Azarattum/TheFramework/wiki/Contoller#relation) is provided (only reasonable for controllers).
+
+Full example:
+```TypeScript
+import { expose } from "../../common/component.interface";
+import Service from "../../common/service.abstract";
+
+export default class Exampler extends Service<never>() {
+	@expose
+	public async say(text: string): Promise<number> {
+		console.log(`Service says: ${text} from another thread!`);
+		return 42;
+	}
+}
+```
+
+Then you can just open developer console in browser or interactive mode in node. In there you call:
+```TypeScript
+→ await exampler.say("hello");
+// Service says: hello from another thread!
+← 42
+```
+
+Where `exampler` is part of the global context.
