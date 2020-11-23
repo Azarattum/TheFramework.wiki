@@ -3,3 +3,4 @@
 - ### [Components](https://github.com/Azarattum/TheFramework/wiki/Components)
   - ### [Model](https://github.com/Azarattum/TheFramework/wiki/Model)
   - ### [View](https://github.com/Azarattum/TheFramework/wiki/View)
+  - ### [Service](https://github.com/Azarattum/TheFramework/wiki/Service)
