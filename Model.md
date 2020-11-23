@@ -162,7 +162,7 @@ lang.changeLanguage("ru");
 lang.hello //Привет!
 ```
 
-Now let's hook this up to a controller with data-binding (more on that in [controller](https://github.com/Azarattum/TheFramework/wiki/Controller) docs)
+Now let's hook this up to a controller with data-binding (more on that in [controller](https://github.com/Azarattum/TheFramework/wiki/Controller#bind-decorator) docs)
 ```TypeScript
 import Controller, { bind, Relation } from "../../common/controller.abstract";
 import Language from "../models/language.class";
