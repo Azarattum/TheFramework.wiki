@@ -1,6 +1,6 @@
 This page describes basic environment setup of TheFramework everything from file structure to configurations.
 
-# File Structure
+## File Structure
 
 Basic directory tree of an empty project looks like this:
 ```
@@ -38,7 +38,7 @@ Let's go through it one by one.
       - **controllers/models/services/views** are directories for **types of components** of your application. You can read more about each type in the documentation.
       - **app.ts** - The file of you **application**. You register components here, define their global configurations and handle communications between them.
 
-# Technologies
+## Technologies
 
 This is a complete list of technologies that are configured to be used in TheFramework:
 - [**NPM**](https://www.npmjs.com/) - Package manager for JS. As well as a great script runner. You should already know how to use this thing, if not go and learn it right now you like really need it!
@@ -50,12 +50,12 @@ This is a complete list of technologies that are configured to be used in TheFra
 - [**ESLint**](https://eslint.org/) - A tool that helps you write cleaner code. Comes preconfigured and with some custom TF-specific rules.
 - [**Prettier**](https://prettier.io/) - Forget about manual code beautification forever! This tool does it all for you following the awesome configs provided by TF. 
 
-# VSCode Integration
+## VSCode Integration
 
-## Tasks
+### Tasks
 VSCode tasks are configured to build your project (with Ctrl+Shift+B) and debug your code (with F5) attaching to Chrome or run your Node app in debug mode.
 
-## Extensions
+### Extensions
 List of VSCode extensions you need to use the full power of all the technologies used in TheFramework.
 - [**npm**](https://marketplace.visualstudio.com/items?itemName=eg2.vscode-npm-script) - NPM support. Mainly used to run scripts with *Ctrl+R*, *Shift+R*.
 - [**Prettier - Code formatter**](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - Automatic code formatting.
@@ -65,7 +65,7 @@ List of VSCode extensions you need to use the full power of all the technologies
 - [**Jest**](https://marketplace.visualstudio.com/items?itemName=Orta.vscode-jest) - Jest's testing integration extension.
 - [**Coverage Gutters**](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) - See your test coverage right in the editing window.
 
-# NPM Scripts
+## NPM Scripts
 
 These scripts are used to do all kinds of things with your application. There is a brief summary of them in the *README.md* file. You can use the scripts with VSCode by pressing *Ctrl+R*, *Shift+R* or *Ctrl+Shift+P* then typing *npm: Run Script* or by typing in terminal:
 ```sh
