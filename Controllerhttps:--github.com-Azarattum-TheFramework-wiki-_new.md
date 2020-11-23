@@ -1,6 +1,6 @@
 **Controller** components determine the behavior of your application.
 
-Controller are stored in:
+Controllers are stored in:
 ```
 src
 └───components
