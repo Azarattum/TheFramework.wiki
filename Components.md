@@ -1,4 +1,4 @@
-# Concept
+## Concept
 
 Components are basic building blocks of your application.
 
@@ -12,7 +12,7 @@ You write your own components as derivatives of these abstract component types. 
 
 Unlike in the most frameworks a UI element is not necessarily one component. There is a clear differentiation between logic components (Controllers) and template components (Views). You can build several layouts that run on one logic or lots of different implementations working on one layout. Of course you can go with the traditional way (1 controller = 1 template) too. 
 
-# Types
+## Types
 
 [**Model**](https://github.com/Azarattum/TheFramework/wiki/Model) is the most simple type of an abstract component. It does not have any special logic of binding built into it. Essentially it is just a JavaScript class with a default export. That simplicity makes it extremely powerful and flexible because you can make whatever you need of it. Usually you want to **model** some kind of user independent logic in it. So, it should **not depend on UI** or **user input**, should **not reflect** any state outside or have any **side effects**. This is **the only type** of components which should be **used directly** within other **components**.
 
@@ -22,9 +22,21 @@ Unlike in the most frameworks a UI element is not necessarily one component. The
 
 [**View**](https://github.com/Azarattum/TheFramework/wiki/View) is an exclusive to browser type of component. It defines the layout and style of a page. Views typically do not contain any JavaScript except for the initialization step. Views are used to organize and manage your layout. Every view defines a custom element that can be used across your document. They have access to data passed into them, so they can render accordingly. Finally, views have all the benefits of preprocessing from Pug and SASS.
 
-# Under The Hood
+## Relation
 
-Components themselves have a fairly simple interface defined in _src\components\common\component.interface.ts_. They can be **created**, **initialized** and **closed**. Component type should return **relations** array for application to decide how many instances of a component it needs to create. Each relation passed to the instance of a component upon creation. Besides, an **Exposer instance** (object that defines behavior of sharing component's logic with the global scope) and a **refresh callback** (used to notify application that components might need an update. For example, when page renders a new content) are passed into a newly created component.
+Relation is a static component's property that is either `null` or `object[]`. It defines how many instances of the component will be created. When relation is `null` component can only have a single instance at a time. When an array is specified for each of its elements will be created a component object with the element as a relation. If the array changes, components will be updated appropriately on `Application.refresh()`.
+
+Default relations for the component types are:
+- [Model](https://github.com/Azarattum/TheFramework/wiki/Model) - does not have any relations
+- [Controller](https://github.com/Azarattum/TheFramework/wiki/Controller)
+  - [Non-Relational](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational) - `null`
+  - [Relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) (browser only) - `[controller~=component.name.toLowerCase()]`
+- [Service](https://github.com/Azarattum/TheFramework/wiki/Service) - `null`
+- [View](https://github.com/Azarattum/TheFramework/wiki/View) - `null`
+
+## Under The Hood
+
+Components themselves have a fairly simple interface defined in *src\components\common\component.interface.ts*. They can be **created**, **initialized** and **closed**. Component type should return **relations** array for application to decide how many instances of a component it needs to create. Each relation passed to the instance of a component upon creation. Besides, an **Exposer instance** (object that defines behavior of sharing component's logic with the global scope) and a **refresh callback** (used to notify application that components might need an update. For example, when page renders a new content) are passed into a newly created component.
 
 After creation, handlers that were defined in your app are applied to the instances. At this step usually all the event listeners are registered.
 
