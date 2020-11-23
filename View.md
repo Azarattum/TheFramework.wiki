@@ -127,7 +127,7 @@ each item, key in array
 ```
 A simple [pug each loop](https://pugjs.org/language/iteration.html) from above would compile down to a template. Later it will be used by a binding controller to create multiple elements. The default array state is also saved as a loop attribute to be rendered by a controller as soon as possible. 
 
-Note that data-dependent loop would not render without any binding-enabled controller. In that case use constant loops instead (more is on [controller's page](https://github.com/Azarattum/TheFramework/wiki/Controller)).
+Note that data-dependent loop would not render without any binding-enabled controller. In that case use constant loops instead (more is on [controller's page](https://github.com/Azarattum/TheFramework/wiki/Controller#loops)).
 
 ```html
 <template each bind="array" key="key" value="item" bind-array="[1,2]">
