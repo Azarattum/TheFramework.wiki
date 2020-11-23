@@ -52,7 +52,7 @@ According to the comment above the component, we should name services as `someth
 	await exampler.meaning; //42
 	...
 ```
-Where `this.getComponent(Exampler)` is just a way we get a single instance of `Exampler` in our application. It looks like we are talking directly to the Exampler object, but actually there is a complex logic hidden behind proxies to make the process seamless.
+Where `this.getComponent(Exampler)` is just a way we get a single instance of `Exampler` from our application. It looks like we are talking directly to the Exampler object, but actually there is a complex logic hidden behind proxies to make the process seamless.
 
 Note that we use **await even with properties**! Because loading data from another thread is asynchronous regardless of its origin.
 
@@ -129,7 +129,7 @@ export default class Exampler extends Service<"initted" | "closed">() {
 	}
 }
 ```
-In this example with set `<"initted" | "closed">` in the class definition to strictly type the list of events that could be emitted. Then we emit events when the component is initialized and closed using `this.emit(<event>, ...<args>)`. 
+In this example we set `<"initted" | "closed">` in the class definition to strictly type the list of events that could be emitted. Then we emit events when the component is initialized and closed using `this.emit(<event>, ...<args>)`. 
 
 To listen for these events:
 
@@ -145,7 +145,7 @@ To listen for these events:
 	});
 	...
 ```
-The code above is better written with handlers (registers events for every instance of Exampler):
+The code above is better written with handlers (registering events for every instance of Exampler):
 ```TypeScript
 	...
 	@handle(Exampler)
@@ -159,7 +159,7 @@ The code above is better written with handlers (registers events for every insta
 ### Exposing
 *This feature is also applicable to [controllers](https://github.com/Azarattum/TheFramework/wiki/Controller#exposing).*
 
-This feature allows you to share some functions with global context. Useful for debugging or for straight calls from UI.
+Exposing allows you to share some functions with global context. Useful for debugging or for straight calls from UI.
 
 ```TypeScript
 //To expose an inline function inside a component
@@ -205,4 +205,4 @@ Then you can just open developer console in browser or interactive mode in node.
 ← 42
 ```
 
-Where `exampler` is part of the global context.
+Where `exampler` is a part of the global context.
