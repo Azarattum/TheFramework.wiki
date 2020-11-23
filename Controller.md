@@ -63,3 +63,30 @@ This is the type of controllers you usually create in browser. They are related 
 ```
 
 As you see in the example above, `exampler` and `texter` are some controllers. You can define multiple elements with the same controller. Each of them will have an **independent state** (even if the controller inside itself). Besides, you may add multiple controllers to an element as shown with the paragraph element.
+
+## Features
+
+### Events
+Usage is same as with [service's events](https://github.com/Azarattum/TheFramework/wiki/Service#events). Can be used in both [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) and [non-relational](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational) controllers.
+
+### Exposing
+Usage is same as with [service's exposing](https://github.com/Azarattum/TheFramework/wiki/Service#exposing). Can be used in both [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) and [non-relational](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational) controllers.
+
+### Container
+*This feature is only for [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) controllers.*
+
+`this.container` can be used to refer to the related HTML element from a controller. For example:
+```pug
+div(controller="exampler" data-something="42")
+```
+```TypeScript
+import Controller from "../../common/controller.abstract";
+
+export default class Exampler extends Controller<never>() {
+	public initialize(): void {
+		//this.container - referes to the `div` element
+		this.container //<div controller="exampler" data-something="42"></div>
+		this.container.dataset.something //42
+	}
+}
+```
