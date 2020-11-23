@@ -131,6 +131,8 @@ export default class Exampler extends Controller<never>() {
 }
 ```
 
+The exclamation marks tell TypeScript that the values will be defined later than the construction. Alternatively, you might set them to null if you wish.
+
 ### Data-Binding
 *This feature is only for [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) controllers.*
 
@@ -229,3 +231,33 @@ Now we write something in the input element, for example "hello". The text in th
 ```TypeScript
 this.data.text; //"hello"
 ```
+
+### Bind Decorator
+
+Bind decorators provide you a simpler and more elegant approach to data-binding. When you decorate you controller's properties with `@bind` they are automatically bound to `this.data.<property>` value. Or you could specify a custom path with `@bind(<path>)`.
+
+```pug
+div(controller="exampler")
+    p=string
+    p=number
+```
+```TypeScript
+import Controller, { bind, Relation } from "../../common/controller.abstract";
+
+export default class Exampler extends Controller<never>(Relation.Binding) {
+	@bind
+	private number: number = 0;
+	@bind("string")
+	private text: string = "hello";
+
+	public initialize(): void {
+		setTimeout(() => {
+			this.number = 42;
+			this.text = "bye";
+		}, 1000);
+	}
+}
+```
+In this example we set initial values of `number` and `string` to `0` and `"hello"`. After a second we change them to `42` and `bye`.
+
+The most significant difference from `this.data` is that binded attributes retain their type. This is achieved with [`convertTo` function from `Utils`](https://github.com/Azarattum/TheFramework/wiki/Utils#convertTo). Moreover, the prototype is also preserved, so you can bind really complex objects. Check out our [language model example](https://github.com/Azarattum/TheFramework/wiki/Model#language-model-example) to see this in action.
