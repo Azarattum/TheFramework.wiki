@@ -209,7 +209,7 @@ this.data.array = [1,2,3] //<p>0: 1</p> <p>1: 2</p> <p>2: 3</p>
 this.data.array[0] = 42; //<p>0: 42</p> <p>1: 2</p> <p>2: 3</p>
 ```
 
-If we want data to be [rendered](https://github.com/Azarattum/TheFramework/wiki/View#view-databinding-loader) without a controller. We should define `array` as a compile-time variable instead: `- const array = [1,2,3]`. Then:
+If we want the data to be [rendered](https://github.com/Azarattum/TheFramework/wiki/View#view-databinding-loader) without a controller. We should define `array` as a compile-time variable instead: `- const array = [1,2,3]`. Then:
 ```pug
 - const array = [1,2,3]
 each item, key in array
