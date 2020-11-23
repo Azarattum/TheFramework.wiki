@@ -90,7 +90,9 @@ import { transfer } from "comlink";
 ## Features
 
 ### Events
-*This feature is also applicable to [controllers](https://github.com/Azarattum/TheFramework/wiki/Controller).*
+*This feature is also applicable to [controllers](https://github.com/Azarattum/TheFramework/wiki/Controller#events).*
+
+An ability to emit and listen for events. Used for communication between components. Handy for passing data around.
 
 ```TypeScript
 //To emit inside a component
@@ -99,7 +101,7 @@ this.emit(<event>, ...<args>);
 component.on(<event>, (...<args>) => {...});
 ```
 
-Example:
+Full example:
 
 **exampler.service.ts**:
 ```TypeScript
@@ -152,4 +154,30 @@ The code above is better written with handlers (registers events for every insta
 		self.on("closed", () => {...});
 	}
 	...
+```
+
+### Exposing
+*This feature is also applicable to [controllers](https://github.com/Azarattum/TheFramework/wiki/Controller#exposing).*
+
+This feature allows you to share some functions with global context. Useful for debugging or for straight calls from UI.
+
+```TypeScript
+//To expose an inline function inside a component
+this.expose(<name>, <function>);
+//To expose <name> function which is a method of the component
+this.expose(<name>);
+//Decorate component's function to expose it
+@expose
+public async <name>(): Promise<any> {
+    ...
+}
+//Decorate to expose with custom name
+@expose(<name>)
+public async myFunction(): Promise<any> {
+    ...
+}
+
+
+//To use anywhere
+globalThis.<component>.<name>();
 ```
