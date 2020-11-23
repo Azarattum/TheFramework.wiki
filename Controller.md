@@ -62,7 +62,7 @@ This is the type of controllers you usually create in browser. They are related 
 </div>
 ```
 
-As you see in the example above, `exampler` and `texter` are some controllers. You can define multiple elements with the same controller. Each of them will have an **independent state** (even if the controller inside itself). Besides, you may add multiple controllers to an element as shown with the paragraph element.
+As you see in the example above, `exampler` and `texter` are some controllers. You can define multiple elements with the same controller. Each of them will have an **independent state** (even if the controller is inside itself). Besides, you may add multiple controllers to an element as shown with the paragraph element.
 
 ## Features
 
