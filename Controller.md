@@ -260,4 +260,4 @@ export default class Exampler extends Controller<never>(Relation.Binding) {
 ```
 In this example we set initial values of `number` and `string` to `0` and `"hello"`. After a second we change them to `42` and `bye`.
 
-The most significant difference from `this.data` is that binded attributes retain their type. This is achieved with [`convertTo` function from `Utils`](https://github.com/Azarattum/TheFramework/wiki/Utils#convertTo). Moreover, the prototype is also preserved, so you can bind really complex objects. Check out our [language model example](https://github.com/Azarattum/TheFramework/wiki/Model#language-model-example) to see this in action.
+The most significant difference from `this.data` is that binded attributes **retain their type**. This is achieved with [`convertTo` function from `Utils`](https://github.com/Azarattum/TheFramework/wiki/Utils#convertTo). Moreover, **the prototype is also preserved**, so you can bind really complex objects. Check out our [language model example](https://github.com/Azarattum/TheFramework/wiki/Model#language-model-example) to see this in action.
