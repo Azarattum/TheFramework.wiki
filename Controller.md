@@ -130,3 +130,90 @@ export default class Exampler extends Controller<never>() {
 	}
 }
 ```
+
+### Data-Binding
+*This feature is only for [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) controllers.*
+
+Allows you to bind some data to the UI. To enable data-bidning on a controller use `Relation.Binding`:
+```TypeScript
+export default class Exampler extends Controller<never>(Relation.Binding) { ... }
+```
+
+**Data-binded variable are case insensitive!**
+
+Data from the controller bounds to [pug's template variables compiled by the view-loader](https://github.com/Azarattum/TheFramework/wiki/View#view-databinding-loader). You can access this data from `this.data` proxy:
+```pug
+div(controller="exampler")
+    div=value
+```
+```TypeScript
+...
+public initialize(): void {
+	this.data.value = 42;
+}
+...
+```
+
+This will render:
+```html
+<div controller="exampler">
+    <div>
+        <data-text bind-value="42" bind="value">42</data-text>
+    </div>
+</div>
+```
+
+You can pass arrays or objects:
+```pug
+div(controller="exampler")
+    - obj = {}
+    - arr = []
+
+    div=arr[0]
+    div=obj.a
+```
+```TypeScript
+...
+public initialize(): void {
+	this.data.arr = [1];
+	this.data.obj.a = 42;
+}
+...
+```
+
+Keep in mind that the pug compiler does not know if the value is an array or an object. So, it will throw an error when we try to access some properties of undefined. That is why we need to supply default **render-time values** for our data: `obj = {}` and `arr = []`. When the controller will have been initialized `obj` will become `{a: "42"}` and arr - `["1"]`. Note that all the data is being **converted to strings** before being passed to DOM.
+
+There is an **important difference** between writing `- arr = []` and `- let arr = []`. In the first case we set a **default value** for the `arr` datapoint, whereas in the second we make `arr` a **constant** (it means **compile-time only** variable), it will render as an empty array and will be unable to be change by data-binding.
+
+Apart from binding content, you are able to bind attributes and even use expressions!
+```pug
+div(controller="exampler" class=good ? "good" : "bad")
+```
+```TypeScript
+this.data.good = true; //<div class="good" controller="exampler"></div>
+this.data.good = false; //<div class="bad" controller="exampler"></div>
+```
+
+#### Loops
+
+Any object-like data can be iterated with [pug each loop](https://pugjs.org/language/iteration.html) (nested loops are also supported).
+```pug
+- array = []
+each item, key in array
+    p=`${key}: ${item}`
+```
+```TypeScript
+this.data.array = [1,2,3] //<p>0: 1</p> <p>1: 2</p> <p>2: 3</p>
+this.data.array[0] = 42; //<p>0: 42</p> <p>1: 2</p> <p>2: 3</p>
+```
+
+If we want data to be [rendered](https://github.com/Azarattum/TheFramework/wiki/View#view-databinding-loader) without a controller. We should define `array` as a compile-time variable instead: `- const array = [1,2,3]`. Then:
+```pug
+- const array = [1,2,3]
+each item, key in array
+    p=`${key}: ${item}`
+```
+```TypeScript
+//↓ Does nothing
+this.data.array[0] = 42; //<p>0: 1</p> <p>1: 2</p> <p>2: 3</p>
+```
