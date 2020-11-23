@@ -234,7 +234,7 @@ this.data.text; //"hello"
 
 ### Bind Decorator
 
-Bind decorators provide you a simpler and more elegant approach to data-binding. When you decorate you controller's properties with `@bind` they are automatically bound to `this.data.<property>` value. Or you could specify a custom path with `@bind(<path>)`.
+Bind decorators provide you a simpler and more elegant approach to data-binding. When you decorate your controller's properties with `@bind` they are automatically bound to `this.data.<property>` value. Or you could specify a custom path with `@bind(<path>)`.
 
 ```pug
 div(controller="exampler")
