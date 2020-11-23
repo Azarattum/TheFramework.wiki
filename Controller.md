@@ -90,3 +90,43 @@ export default class Exampler extends Controller<never>() {
 	}
 }
 ```
+
+### Element(s) Decorator
+*This feature is only for [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) controllers.*
+
+Lets you write `@element` or `@elements` property decorators. Which use query selector within the controller's container to find one or all the matching elements respectively.
+
+The default behavior is to use class selector with the property name, but you can specify a custom selector with `@element(<selector>)`.
+If no matching elements were found, `@elements` will return an empty array while `@element` will throw an exception.
+
+Example:
+```pug
+div(controller="exampler")
+    span(class="text")
+    div(class="epic")
+    div
+```
+```TypeScript
+import Controller, {
+	element,
+	elements
+} from "../../common/controller.abstract";
+
+export default class Exampler extends Controller<never>() {
+	@element("span")
+	private span!: HTMLSpanElement;
+	@element
+	private text!: HTMLSpanElement;
+	@element
+	private nothing!: HTMLSpanElement;
+	@elements("div")
+	private divs!: HTMLDivElement[];
+
+	public initialize(): void {
+		this.span //<span class="text"></span>
+		this.text; //<span class="text"></span>
+		this.divs; //[div.epic, div]
+		this.nothing; //Error: Element ".nothing" does not exist!
+	}
+}
+```
