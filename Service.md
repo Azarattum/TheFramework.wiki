@@ -182,7 +182,7 @@ public async myFunction(): Promise<any> {
 globalThis.<component>.<name>();
 ```
 
-Note that the component's **name is always lowercased**! If there are multiple components (of one type) exposing the same function, then the functions will be applied together and return an array of results of each function, unless a [relation](https://github.com/Azarattum/TheFramework/wiki/Contoller#relation) is provided (only reasonable for controllers).
+Note that the component's **name is always lowercased**! If there are multiple components (of one type) exposing the same function, then the functions will be applied together and return an array of results of each function, unless a [relation](https://github.com/Azarattum/TheFramework/wiki/Components#relation) is provided (only reasonable for controllers).
 
 Full example:
 ```TypeScript
