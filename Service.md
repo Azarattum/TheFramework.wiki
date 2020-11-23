@@ -58,7 +58,7 @@ Note that we use **await even with properties**! Because loading data from anoth
 
 ### Transferables
 
-If you wish to use transferables, you need to wrap them in [comlink's transfer](https://github.com/GoogleChromeLabs/comlink#comlinktransfervalue-transferables-and-comlinkproxyvalue). To do that, you have to install [comlink](https://www.npmjs.com/package/comlink) as a **direct** project dependency:
+If you wish to use [transferables](https://developer.mozilla.org/en-US/docs/Web/API/Transferable), you need to wrap them in [comlink's transfer](https://github.com/GoogleChromeLabs/comlink#comlinktransfervalue-transferables-and-comlinkproxyvalue). To do that, you have to install [comlink](https://www.npmjs.com/package/comlink) as a **direct** project dependency:
 ```sh
 npm install comlink
 ```
@@ -84,5 +84,72 @@ import { transfer } from "comlink";
 	const offscreen = canvas.transferControlToOffscreen(); //Create offscreen canvas
 	const transferable = transfer(offscreen, [offscreen]); //Make it transferable
 	await exampler.setCanvas(transferable); //Call set canvas in service
+	...
+```
+
+## Features
+
+### Events
+*This feature is also applicable to [controllers](https://github.com/Azarattum/TheFramework/wiki/Controller).*
+
+```TypeScript
+//To emit inside a component
+this.emit(<event>, ...<args>);
+//To listen in the app
+component.on(<event>, (...<args>) => {...});
+```
+
+Example:
+
+**exampler.service.ts**:
+```TypeScript
+import Service from "../../common/service.abstract";
+//                                                 ↓  Events  ↓
+export default class Exampler extends Service<"initted" | "closed">() {
+	public async initialize(): Promise<void> {
+		//Emit "initted" event with args "•_•" and 42
+		// (they can be any values of any length)
+		this.emit("initted", "•_•", 42);
+	}
+
+	/**
+	 * Overriding component's close method
+	 */
+	public async close(): Promise<any> {
+		//Emit "closed" event without any arguments
+		// before closing
+		this.emit("closed");
+
+		//Call the original method
+		await super.close();
+
+		//At this moment events are already not available
+	}
+}
+```
+In this example with set `<"initted" | "closed">` in the class definition to strictly type the list of events that could be emitted. Then we emit events when the component is initialized and closed using `this.emit(<event>, ...<args>)`. 
+
+To listen for these events:
+
+**app.ts**:
+```TypeScript
+	...
+	const exampler = this.getComponent(Exampler); //Get the service
+	exampler.on("initted", (arg1: string, arg2: number) => {
+		console.log(`Initted with ${arg1} ${arg2}`); //Initted with •_• 42
+	});
+	exampler.on("closed", () => {
+		console.log("Closed..."); //Closed...
+	});
+	...
+```
+The code above is better written with handlers (registers events for every instance of Exampler):
+```TypeScript
+	...
+	@handle(Exampler)
+	public onExampler(self: Exampler): void {
+		self.on("initted", (arg1: string, arg2: number) => {...});
+		self.on("closed", () => {...});
+	}
 	...
 ```
