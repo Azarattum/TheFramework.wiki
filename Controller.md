@@ -217,3 +217,15 @@ each item, key in array
 //↓ Does nothing
 this.data.array[0] = 42; //<p>0: 1</p> <p>1: 2</p> <p>2: 3</p>
 ```
+
+#### Inputs
+
+Since we have a 2-way data-binding implemented in TheFramework. You can simply change the data by passing it as the value attribute to any input element:
+```pug
+p=text
+input(value=text)
+```
+Now we write something in the input element, for example "hello". The text in the paragraph instantly updates with the input. Also we can access `text` from the controller:
+```TypeScript
+this.data.text; //"hello"
+```
