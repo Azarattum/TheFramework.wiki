@@ -112,6 +112,6 @@ As you see, the default title pattern is `{0} - {1}`, where `{0}` is your main t
 
 Public interface:
 - `initialize(defaultPath?: string, titleFormat?: string)` - Component initialization. Accepts a default path (a redirect from "/" page) and a custom title format.
-- `navigate(path: string, stateless: boolean = false)` - Navigates to a specified path (hash data is not modified in this process). `stateless` defines should a state update not be pushed to the history after the navigation (defaults to false).
+- `navigate(path: string, stateless: boolean = false)` - Navigates to a specified path (hash data is not modified in this process). `stateless` defines should a state update not be pushed to the history after the navigation (defaults to false). This function is [exposed](https://github.com/Azarattum/TheFramework/wiki/Service#exposing).
 - `path` - Current router path.
 - `titleFormat` - Format string for titles.
