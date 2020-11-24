@@ -108,7 +108,7 @@ public onExampler(self: Exampler): void {
 }
 ```
 
-Handler function is called for each instance of a component after its creation but before initialization. To define handle function you use `@handle(<Component>)` decorator on an application's method:
+A handler function is called for each instance of a component after its creation but before initialization. To define a handle function you use `@handle(<Component>)` decorator on an application's method:
 
 ```TypeScript
 export default class App extends Application {
