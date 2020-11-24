@@ -57,7 +57,7 @@ tabber.change("page2");
 tabber.change("page3");
 ```
 
-Or with [ctrl shortcut]():
+Or with [ctrl shortcut](https://github.com/Azarattum/TheFramework/wiki/Controller#exposing):
 ```pug
 div(controller="tabber")
     div(tab="page1")
