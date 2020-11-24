@@ -39,3 +39,38 @@ Public interface:
 Events:
 - `loaded` - Emits when hash is loaded and all the defaults were applied. Gives you `properties` as an event argument.
 - `changed` - Emits when any value in hash changes. Gives you `properties` as an event argument.
+
+## Tabber
+*An optional browser-only controller.*
+
+Lets you create tabs with ease. To use it you just need to define tab names and the default tab (optional):
+```pug
+div(controller="tabber")
+    div(tab="page1" default)
+    div(tab="page2")
+    div(tab="page3")
+```
+
+Now you can change them with an [exposed](https://github.com/Azarattum/TheFramework/wiki/Service#exposing) `change` function:
+```TypeScript
+tabber.change("page2");
+tabber.change("page3");
+```
+
+Or with [ctrl shortcut]():
+```pug
+div(controller="tabber")
+    div(tab="page1")
+    div(tab="page2")
+    div(tab="page3")
+    button(onclick="ctrl.change('page1')") Go to 1
+    button(onclick="ctrl.change('page2')") Go to 2
+    button(onclick="ctrl.change('page3')") Go to 3
+```
+
+Only the selected tab is rendered, the rest have `display: none` CSS property.
+
+If you specify `false` as an initialization argument, tabs will not be hidden on the app load.
+
+Events:
+- `changed` - Emits when a tab was changed. Gives you a name of the new tab as an event argument.
