@@ -130,7 +130,7 @@ export default class App extends Application {
 ```
 Handler receives a single argument of component's instance. It is called as many time as many instances were created.
 
-You might want to you some helper methods to communicate an event from one component to another:
+You might want to use some helper methods to communicate an event from one component to another:
 - `this.getComponent` - Returns **the first component** instance of the given type (useful for singleton (aka `null` [realtion](https://github.com/Azarattum/TheFramework/wiki/Components#relation)) components like [Views](https://github.com/Azarattum/TheFramework/wiki/View), [Services](https://github.com/Azarattum/TheFramework/wiki/Service) or [Non-Relational Controllers](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational))
 - `this.getComponents` - Returns **an array of component** instances of the given type
 
