@@ -27,3 +27,8 @@
     - [Non-Relational](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational)
     - [Relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational)
     - [Features](https://github.com/Azarattum/TheFramework/wiki/Controller#features)
+- ### [Orchestration](https://github.com/Azarattum/TheFramework/wiki/Orchestration)
+  - [Registering Components](https://github.com/Azarattum/TheFramework/wiki/Orchestration#registering-components)
+  - [Defining Configurations](https://github.com/Azarattum/TheFramework/wiki/Orchestration#defining-configurations)
+  - [Application Options](https://github.com/Azarattum/TheFramework/wiki/Orchestration#application-options)
+  - [Handlers](https://github.com/Azarattum/TheFramework/wiki/Orchestration#handlers)
