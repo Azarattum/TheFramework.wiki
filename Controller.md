@@ -51,7 +51,7 @@ export default class Exampler extends Controller<never>(Relation.None) {
 
 Non-relational controllers have the [same features as services](https://github.com/Azarattum/TheFramework/wiki/Service#features). Which are [**events**](https://github.com/Azarattum/TheFramework/wiki/Service#events) and [**exposing**](https://github.com/Azarattum/TheFramework/wiki/Service#exposing).
 
-This is the type of controllers you want to use for something similar to services but with some DOM interactions or window access. Checkout some prebuild non-relational components for browser: [Hasher](https://github.com/Azarattum/TheFramework/wiki/Builtins#hasher), [Offliner](https://github.com/Azarattum/TheFramework/wiki/Builtins#offilener).
+This is the type of controllers you want to use for something similar to services but with some DOM interactions or window access. Checkout some prebuild non-relational components for browser: [Hasher](https://github.com/Azarattum/TheFramework/wiki/Builtins#hasher), [Offliner](https://github.com/Azarattum/TheFramework/wiki/Builtins#offliner).
 
 ## Relational
 
