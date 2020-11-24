@@ -145,7 +145,7 @@ To listen for these events:
 	});
 	...
 ```
-The code above is better written with handlers (registering events for every instance of Exampler):
+The code above is better written with [handlers](https://github.com/Azarattum/TheFramework/wiki/Orchestration#handlers) (registering events for every instance of Exampler):
 ```TypeScript
 	...
 	@handle(Exampler)
