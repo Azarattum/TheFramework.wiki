@@ -144,7 +144,7 @@ Our page should be available on *http://localhost:8080/*.
 
 To make a production build we run the [release script](https://github.com/Azarattum/TheFramework/wiki/Environment#npm-scripts):
 ```sh
-npm release
+npm run release
 ```
 
 We should get:
