@@ -108,7 +108,7 @@ div(route="feed" subtitle="Feed")              //- MySite - Feed
 div(route="404" subtitle="Not Found")          //- MySite - Not Found
 ```
 
-As you see, the default title pattern is `{0} - {1}`, where `{0}` is your main title and `{1}` is a page's subtitle. The pattern could be changed on initialization or with `titleFormat` property. `titleFormat` is processed with [Utils.format function](https://github.com/Azarattum/TheFramework/wiki/Builtins#utils)
+As you see, the default title pattern is `{0} - {1}`, where `{0}` is your main title and `{1}` is a routes's subtitle. The pattern could be changed on initialization or with `titleFormat` property. `titleFormat` is processed with [Utils.format function](https://github.com/Azarattum/TheFramework/wiki/Builtins#utils)
 
 Public interface:
 - `initialize(defaultPath?: string, titleFormat?: string)` - Component initialization. Accepts a default path (a redirect from "/" page) and a custom title format.
