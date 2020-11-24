@@ -64,7 +64,7 @@ export default class Exampler extends Controller<never>() {
 }
 ```
 
-Now we want to change them using the application global configuration. To do that, we specify these arguments in the application's initialization function:
+Now we want to change them with the application's global configuration. To do that, we specify these arguments in the application's initialization function:
 ```TypeScript
 public async initialize(): Promise<void> {
 	await super.initialize([Exampler, "https://example.com"]);
