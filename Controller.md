@@ -72,6 +72,17 @@ Usage is same as with [service's events](https://github.com/Azarattum/TheFramewo
 ### Exposing
 Usage is same as with [service's exposing](https://github.com/Azarattum/TheFramework/wiki/Service#exposing). Can be used in both [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) and [non-relational](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational) controllers.
 
+For relational controllers a global shortcut is available: `ctrl`. It lets you call an exposed function on an a particular controller (the one that has the calling element in the scope) from an element's event handler:
+
+```pug
+div(controller="exampler") //- ← `.say()` will be called on this controller
+    button(onclick="ctrl.say('hello')")
+
+div(controller="exampler") //- ← `.say()` will not be called on this controller
+```
+
+`ctrl` tries to find the nearest parent controller which has the requested function exposed.
+
 ### Container
 *This feature is only for [relational](https://github.com/Azarattum/TheFramework/wiki/Controller#relational) controllers.*
 
