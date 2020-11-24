@@ -1,6 +1,6 @@
 *This is a browser example.*
 
-As a classic example, let's build a to-do app. To start with, we create a note model:
+As a classic example, let's build a to-do app. To start with, we create a note [model](https://github.com/Azarattum/TheFramework/wiki/Model):
 ```TypeScript
 export default class Note {
 	public text: string;
@@ -13,7 +13,7 @@ export default class Note {
 }
 ```
 
-Then we make a view for our notes:
+Then we make a [view](https://github.com/Azarattum/TheFramework/wiki/View) for our notes:
 ```
 views
 └── notes
@@ -70,7 +70,7 @@ view-notes {
 }
 ```
 
-Finally, let's add a controller to make our app alive!
+Finally, let's add a [controller](https://github.com/Azarattum/TheFramework/wiki/Controller) to make our app alive!
 ```TypeScript
 import { expose } from "../../common/component.interface";
 import Controller, { bind, Relation } from "../../common/controller.abstract";
@@ -93,7 +93,7 @@ export default class Editor extends Controller<never>(Relation.Binding) {
 }
 ```
 
-Do not forget to register created components:
+Do not forget to [register created components](https://github.com/Azarattum/TheFramework/wiki/Orchestration#registering-components):
 
 **app.ts**:
 ```TypeScript
@@ -137,13 +137,13 @@ We even can add multiple of them and they all will work independently!
         view-notes(controller="editor")
 ```
 
-To test our application we start a webpack dev server:
+To test our application we [start a webpack dev server](https://github.com/Azarattum/TheFramework/wiki/Environment#npm-scripts):
 ```sh
 npm start
 ```
 Our page should be available on *http://localhost:8080/*.
 
-To make a production build we run the release script:
+To make a production build we run the [release script](https://github.com/Azarattum/TheFramework/wiki/Environment#npm-scripts):
 ```sh
 npm release
 ```
