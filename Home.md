@@ -33,4 +33,4 @@ Now optionally you can delete git data as you will probably have your own reposi
 rm -rf .git
 ```
 
-Now you are ready to **build your awesome applications**! Check out the rest of the documentation to find out how.
+Now you are ready to **build your awesome applications**! Check out the rest of the documentation to find out how. Or just straight to the [example](https://github.com/Azarattum/TheFramework/wiki/Example).
