@@ -20,7 +20,7 @@ Utils class is built mostly on model-like principle. However, its `log` method c
 ## Offliner
 *An optional browser-only controller.*
 
-With a few lines of code and a help from [workbox webpack plugin](https://developers.google.com/web/tools/workbox/modules/workbox-webpack-plugin). It makes you application work offline like a true [PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)!
+With a few lines of code and a help from [workbox webpack plugin](https://developers.google.com/web/tools/workbox/modules/workbox-webpack-plugin). It makes your application work offline like a true [PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)!
 
 ## Hasher
 *An optional browser-only controller.*
@@ -90,4 +90,28 @@ div(route="settings")          //- `/settings`
 div(route="404")               //- when no other route found, like: `/nothing`, `/feed/my`
 ```
 
-Router has a special `default` attribute and `route="404"` features. Their behavior is quite intuitive if you look at the code above.
+Router has a special `default` attribute and `route="404"` features. Their behavior is quite intuitive if you look at the code above. Moreover, you can use some special pattern characters:
+- `.` - Any part of a route. Like for `/home/.`: `/home/test` or `/home/anything` are valid routes, but not `/home` or `/home/test/something`.
+- `?` - Any part of a route that might not even exist. Similar to the example above, but `/home` is valid in this case.
+- `+` - Any count of a route parts more than 0. For `/home/+`: `/home/test/something` or `/home/a/b/c/d` - valid, but not `/home`
+- `*` - Any count of a route parts. Similar to the example above, but `/home` is valid in this case.
+
+Keep in mind that when the router encounters `+` or `*` it stops parsing the route. So `/home/anything/one` is valid for `/home/*/two` or for `/home/+/two`.
+
+You can specify a subtitle for each route:
+```pug
+title MySite                                   //- The main title of your site
+div(route="home")                              //- MySite
+div(route="feed" subtitle="Feed")              //- MySite - Feed
+    div(route="posts" subtitle="Feed (posts)") //- MySite - Feed (posts)
+    div(route="news")                          //- MySite - Feed
+div(route="404" subtitle="Not Found")          //- MySite - Not Found
+```
+
+As you see, the default title pattern is `{0} - {1}`, where `{0}` is your main title and `{1}` is a page's subtitle. The pattern could be changed on initialization or with `titleFormat` property. `titleFormat` is processed with [Utils.format function](https://github.com/Azarattum/TheFramework/wiki/Builtins#utils)
+
+Public interface:
+- `initialize(defaultPath?: string, titleFormat?: string)` - Component initialization. Accepts a default path (a redirect from "/" page) and a custom title format.
+- `navigate(path: string, stateless: boolean = false)` - Navigates to a specified path (hash data is not modified in this process). `stateless` defines should a state update not be pushed to the history after the navigation (defaults to false).
+- `path` - Current router path.
+- `titleFormat` - Format string for titles.
