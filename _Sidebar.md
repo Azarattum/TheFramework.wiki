@@ -38,3 +38,4 @@
   - [Hasher](https://github.com/Azarattum/TheFramework/wiki/Builtins#hasher)
   - [Tabber](https://github.com/Azarattum/TheFramework/wiki/Builtins#tabber)
   - [Router](https://github.com/Azarattum/TheFramework/wiki/Builtins#router)
+- ### [Testing](https://github.com/Azarattum/TheFramework/wiki/Testing)
