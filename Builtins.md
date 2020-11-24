@@ -16,3 +16,26 @@ Utils class is built mostly on model-like principle. However, its `log` method c
 - `generateID()` - An utility to generate universaly unique ids.
 - `convertTo(proto: any, data: any)` - Returns data converted to a given prototype. With respect to object prototypes, array types and primitive types. Supports JSON conversions. If `proto` is undefined the data returns unchanged. Used in [bind decorator](https://github.com/Azarattum/TheFramework/wiki/Controller#bind-decorator).
 - `sleep(ms: number)` - A promise based delay function which is a wrapper over native setTimeout.
+
+## Offilener
+*An optional browser-only controller.*
+
+With a few lines of code and a help from [workbox webpack plugin](https://developers.google.com/web/tools/workbox/modules/workbox-webpack-plugin). It makes you application work offline like a true [PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)!
+
+## Hasher
+*An optional browser-only controller.*
+
+Helps you manage data stored in the [URL's hash string](https://developer.mozilla.org/en-US/docs/Web/API/URL/hash). It uses the format: `key:value,second_key:second_value ...`. 
+
+Public interface:
+- `initialize(defaults: Record<string, string> = {})` - Component initialization. Accepts default values as initial configuration.
+- `get(property: string)` - Returns the value of a hash property.
+- `set(property: string, value: any, stateless: boolean = false)` - Sets the value of a hash property. `stateless` defines should a state update not be pushed to the history after the set is completed (defaults to false).
+- `exists(property: string)` - Checks whether a property exists.
+- `freeze(frozen: boolean = true)` - Disallows any changes to hash until it is unfrozen.
+- `properties` - An object containing all the current properties stored in hash.
+- `hash` - Raw hash data (without any routing paths).
+
+Events:
+- `loaded` - Emits when hash is loaded and all the defaults were applied. Gives you `properties` as an event argument.
+- `changed` - Emits when any value in hash changes. Gives you `properties` as an event argument.
