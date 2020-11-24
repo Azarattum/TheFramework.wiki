@@ -134,7 +134,6 @@ We even can add multiple of them and they all will work independently!
     body
         view-notes(controller="editor")
         view-notes(controller="editor")
-        view-notes(controller="editor")
 ```
 
 To test our application we [start a webpack dev server](https://github.com/Azarattum/TheFramework/wiki/Environment#npm-scripts):
@@ -155,4 +154,9 @@ dist
 └── index.html
 ```
 
-The files above are published on *https://tf-example.surge.sh/*. This isn't the most beautiful ToDo list, because we wrote only basic layout styles. You might also want to add some input validations (for empty or long string). That is just a simple application to get started. There are lots of cool TheFramework features beyond this example for you to explore!
+The files above are published on *https://tf-example.surge.sh/*. Go on and try running this command in your browser console to test how the [exposing](https://github.com/Azarattum/TheFramework/wiki/Service#exposing) works!
+```TypeScript
+editor.createNote("A note!");
+```
+
+This isn't the most beautiful ToDo list, because we wrote only basic layout styles. You might also want to add some input validations (for empty or long string). That is just a simple application to get started. There are lots of cool TheFramework features beyond this example for you to explore!
