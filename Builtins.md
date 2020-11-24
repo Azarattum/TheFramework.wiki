@@ -96,7 +96,7 @@ Router has a special `default` attribute and `route="404"` features. Their behav
 - `+` - Any count of a route parts more than 0. For `/home/+`: `/home/test/something` or `/home/a/b/c/d` - valid, but not `/home`
 - `*` - Any count of a route parts. Similar to the example above, but `/home` is valid in this case.
 
-Keep in mind that when the router encounters `+` or `*` it stops parsing the route. So `/home/anything/one` is valid for `/home/*/two` or for `/home/+/two`.
+Keep in mind that when the router encounters `+` or `*` it stops parsing the route. So `/home/anything/one` is valid for `/home/*/two` and `/home/+/two`.
 
 You can specify a subtitle for each route:
 ```pug
