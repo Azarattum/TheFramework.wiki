@@ -17,7 +17,7 @@ Utils class is built mostly on model-like principle. However, its `log` method c
 - `convertTo(proto: any, data: any)` - Returns data converted to a given prototype. With respect to object prototypes, array types and primitive types. Supports JSON conversions. If `proto` is undefined the data returns unchanged. Used in [bind decorator](https://github.com/Azarattum/TheFramework/wiki/Controller#bind-decorator).
 - `sleep(ms: number)` - A promise based delay function which is a wrapper over native setTimeout.
 
-## Offilener
+## Offliner
 *An optional browser-only controller.*
 
 With a few lines of code and a help from [workbox webpack plugin](https://developers.google.com/web/tools/workbox/modules/workbox-webpack-plugin). It makes you application work offline like a true [PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)!
@@ -74,3 +74,20 @@ If you specify `false` as an initialization argument, tabs will not be hidden on
 
 Events:
 - `changed` - Emits when a tab was changed. Gives you a name of the new tab as an event argument.
+
+## Router
+*An optional browser-only controller.*
+
+Allows you to create client-side routes for your application right in the layout:
+```pug
+div(route="home" default)      //- `/` or `/home`
+div(route="feed")              //- `/feed`
+    div(route="posts" default) //- `/feed` or `/feed/posts`
+    div(route="news")          //- `/feed/news`
+div(route="settings")          //- `/settings`
+    div(route="profile")       //- `/settings/profile`
+    div(route="404")           //- when no other route found in `/settings/*`, like `/settings/picture`, `/settings/profile/my`
+div(route="404")               //- when no other route found, like: `/nothing`, `/feed/my`
+```
+
+Router has a special `default` attribute and `route="404"` features. Their behavior is quite intuitive if you look at the code above.
