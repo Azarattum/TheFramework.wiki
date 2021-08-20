@@ -131,7 +131,7 @@ export default class App extends Application {
 Handler receives a single argument of component's instance. It is called as many time as many instances were created.
 
 You might want to use some helper methods to communicate an event from one component to another:
-- `this.getComponent` - Returns **the first component** instance of the given type (useful for singleton (aka `null` [realtion](https://github.com/Azarattum/TheFramework/wiki/Components#relation)) components like [Views](https://github.com/Azarattum/TheFramework/wiki/View), [Services](https://github.com/Azarattum/TheFramework/wiki/Service) or [Non-Relational Controllers](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational))
+- `this.getComponent` - Returns **the first component** instance of the given type (useful for singleton (aka `null` [realtion](https://github.com/Azarattum/TheFramework/wiki/Components#relation)) components like [Views](https://github.com/Azarattum/TheFramework/wiki/View), [Services](https://github.com/Azarattum/TheFramework/wiki/Service) or [Non-Relational Controllers](https://github.com/Azarattum/TheFramework/wiki/Controller#non-relational)). The second optional parameter may also be specified to find a component with a specific relation.
 - `this.getComponents` - Returns **an array of component** instances of the given type
 
 ```TypeScript
@@ -140,6 +140,10 @@ public onExampler(self: Exampler): void {
 	self.on("clicked", () => {
 		//Close the first `Example` view instance
 		this.getComponent(Example).close();
+
+		//Get the exampler controller which has 'specific_element' as its relation
+		const realtion = document.getElementById("specific_element");
+		const specificExampler = this.getComponent(Exampler, realtion);
 
 		//Call show method on every instance of `Shower` controller
 		this.getComponents(Shower).forEach(shower => {
